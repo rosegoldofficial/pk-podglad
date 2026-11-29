@@ -100,6 +100,7 @@ w('media.html', sec('media', f'''  {eyebrow('~/pisali-o-mnie')}
   <p style="margin: 0; font-size: 14px; color: var(--ink-faint)">[Dopiszę artykuły o referendum, w których pada moje nazwisko, gdy je wskażesz.]</p>'''))
 
 PARENT = [('pierwszy-telefon-dziecka', 'Pierwszy telefon dziecka'), ('gry-online-dziecka', 'Roblox, Fortnite, Discord: co rodzic powinien wiedzieć'),
+          ('oszustwa-w-grach', 'Oszustwa w grach online'), ('zakupy-w-grach', 'Zakupy w grach'),
           ('umowa-rodzinna', 'Umowa rodzinna o internecie'), ('zdjecia-dzieci', 'Zdjęcia dzieci w sieci')]
 w('rodzice.html', sec('rodzice', f'''  {eyebrow('~/dla-rodzicow')}
   {h2('Dla rodziców', 40)}
@@ -212,7 +213,7 @@ for p in P:
     s = SL[p['n']]
     items += f'''
     <a href="/aktualnosci/{s}/" class="card" style="{CARD}; padding: 0; overflow: hidden; text-decoration: none">
-      <img src="/og/k/{s}.png" alt="" width="1200" height="630" loading="lazy" style="width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line)">
+      <img src="/og/k/{s}.jpg" alt="" width="1200" height="630" loading="lazy" style="width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line)">
       <div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1">
         <span style="{MONO}; font-size: 13px; color: var(--ink-muted)">postulat 0{p['n']} · {E(p['name'])}</span>
         <h2 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15">{E(p['art_title'])}</h2>
@@ -239,7 +240,7 @@ for p in P:
     <a href="/aktualnosci/" style="{MONO}; font-size: 13px; color: var(--ink-muted); text-decoration: none">← aktualności</a>
     {eyebrow('postulat 0' + p['n'] + ' · ' + E(p['name']))}
     <h1 style="margin: 0 0 4px; font-weight: 600; font-size: 56px; line-height: 1.02; letter-spacing: -0.04em">{E(p['art_title'])}</h1>
-    <img src="/og/k/{s}.png" alt="" width="1200" height="630" style="width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line)">
+    <img src="/og/k/{s}.jpg" alt="" width="1200" height="630" style="width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line)">
     {share(f'/aktualnosci/{s}/', p['art_title'])}{paras}{srcb}
     <a href="/program/#{s}" style="color: var(--accent)">Zobacz postulat w czterech częściach →</a>
     {share(f'/aktualnosci/{s}/', p['art_title'])}
@@ -253,7 +254,7 @@ import art from '../../../sections/kampania/art/{s}.html?raw';
 import pomoc from '../../../sections/kampania/pomoc.html?raw';
 const html = page('/aktualnosci/', [art, pomoc]);
 ---
-<BaseLayout title="{E(p['art_title'])} · Mikołaj Borawski" description="{E(p['one'])}" lang="pl" mountName="home" preloadImage={{false}} type="article" image="/og/k/{s}.png">
+<BaseLayout title="{E(p['art_title'])} · Mikołaj Borawski" description="{E(p['one'])}" lang="pl" mountName="home" preloadImage={{false}} type="article" image="/og/k/{s}.jpg">
   <Fragment set:html={{html}} />
 </BaseLayout>
 ''')
@@ -341,11 +342,11 @@ w('przypomnienie.html', f'''<span id="przypomnienie"></span>
 # ---------- UDOSTĘPNIJ ----------
 shares = ''.join(f'''
     <div style="{CARD}; padding: 0; overflow: hidden">
-      <img src="/udostepnij/{SL[p['n']]}.png" alt="Grafika: {E(p['name'])}" width="1080" height="1350" loading="lazy" style="width: 100%; height: auto; display: block">
+      <img src="/udostepnij/{SL[p['n']]}.jpg" alt="Grafika: {E(p['name'])}" width="1080" height="1350" loading="lazy" style="width: 100%; height: auto; display: block">
       <div style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
         <span style="font-weight: 600; font-size: 18px">{E(p['name'])}</span>
         <div style="display: flex; gap: 8px; flex-wrap: wrap">
-          <a href="/udostepnij/{SL[p['n']]}.png" download class="btn" style="{BTN}; min-height: 44px; padding: 0 16px; background: var(--accent); color: var(--on-accent)" data-goatcounter-click="pobierz-{SL[p['n']]}">Pobierz grafikę</a>
+          <a href="/udostepnij/{SL[p['n']]}.jpg" download class="btn" style="{BTN}; min-height: 44px; padding: 0 16px; background: var(--accent); color: var(--on-accent)" data-goatcounter-click="pobierz-{SL[p['n']]}">Pobierz grafikę</a>
           <button type="button" class="kp-copy" data-text="{E(p['one'])} Więcej: https://mikolajborawski.pl/program/" style="{BTN}; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink)">Kopiuj opis</button>
         </div>
       </div>

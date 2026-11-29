@@ -41,7 +41,7 @@ def og(name, kicker, title, sub, por=False):
         y += 6; d.text((M, y + 10), ln, font=fs, fill=G.MUTED); y += 34
     G.logo(d, (M, H - 108), 34)
     d.text((M, H - 52), KOM, font=G.font(17), fill=G.FAINT)
-    im.convert('RGB').save(os.path.join(OG, name + '.png'), optimize=True)
+    im.convert('RGB').save(os.path.join(OG, name + '.jpg'), quality=84, optimize=True, progressive=True)
 
 def share(p):
     W, H = 1080, 1350
@@ -65,7 +65,7 @@ def share(p):
     G.logo(d, (M, H - 200), 42)
     d.text((M, H - 140), 'mikolajborawski.pl/program', font=G.font(28, 'Medium', True), fill=G.MUTED)
     d.text((M, H - 80), KOM, font=G.font(22), fill=G.FAINT)
-    im.convert('RGB').save(os.path.join(SH, SL[p['n']] + '.png'), optimize=True)
+    im.convert('RGB').save(os.path.join(SH, SL[p['n']] + '.jpg'), quality=88, optimize=True, progressive=True)
 
 PAGES = [
  ('start', '~/kandydat · okręg nr 1 · miejsce 4', 'Głos młodych w radzie miasta.', 'Mikołaj Borawski, 21 lat, Kiedrzyn. Wybory do Rady Miasta Częstochowy 24 stycznia 2027.', True),

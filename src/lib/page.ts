@@ -2,7 +2,8 @@
 import markup from '../sections/home.html?raw';
 import { withBase } from './base';
 import { poradyBody, modals } from './blocks';
-import { searchIndex } from './posts';
+import { posts } from './posts';
+const LIVE = new Set(posts.map((p: any) => p.slug));
 
 const NAV: [string, string][] = [
   ['/', 'Start'], ['/program/', 'Program'], ['/aktualnosci/', 'Aktualności'], ['/wybory/', 'Wybory'],
@@ -39,7 +40,7 @@ const footer = () => {
   f = f.replace('© 2026 Mikołaj Borawski. Wszelkie prawa zastrzeżone.', `${KOMITET}. © 2026 Mikołaj Borawski.`);
   f = f.replace(/(<a href="\/program\/" class="lnk"[^>]*>Program<\/a>)/, '$1\n        <a href="/aktualnosci/" class="lnk" style="text-decoration: none; color: var(--ink-soft)">Aktualności</a>\n        <a href="/wybory/" class="lnk" style="text-decoration: none; color: var(--ink-soft)">Wybory 24 stycznia</a>\n        <a href="/udostepnij/" class="lnk" style="text-decoration: none; color: var(--ink-soft)">Udostępnij</a>');
   f = f.replace(/(<a href="\/kontakt\/" class="lnk"[^>]*>Zapytaj mnie<\/a>)/, '$1\n        <a href="/kontakt/#pomoc" class="lnk" style="text-decoration: none; color: var(--ink-soft)">Chcę pomóc</a>');
-  return f.replace('<!--MODALS-->', modals(true));
+  return f.replace('<!--MODALS-->', modals(false));
 };
 
 export function section(id: string) {
@@ -55,7 +56,12 @@ const fixLinks = (s: string) => s
 
 export function page(active: string, parts: string[]) {
   let body = parts.join('\n\n');
-  body = body.includes('<!--PORADY-->') ? body.replace('<!--PORADY-->', poradyBody()) : body + `\n<script type="application/json" id="porady-data">${searchIndex()}</script>`;
+  body = body.replace('<!--PORADY-->', poradyBody());
+  // każda podstrona ma dokładnie jeden h1
+  if (!body.includes('<h1')) body = body.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, '<h1$1>$2</h1>');
+  // linki do porad, które jeszcze nie są opublikowane, znikają same
+  body = body.replace(/\s*<a href="\/porady\/([a-z0-9-]+)\/" class="card"[\s\S]*?<\/a>/g, (m, slug) => (LIVE.has(slug) ? m : ''));
+  if (!body.includes('id="tresc"')) body = '<span id="tresc" tabindex="-1"></span>\n' + body;
   return withBase(fixLinks(header(active) + '\n\n' + body + '\n\n' + footer()) + STICKY) + SCRIPT;
 }
 

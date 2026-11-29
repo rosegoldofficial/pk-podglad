@@ -5,6 +5,6 @@ import { page, section } from '../../lib/page';
 import rodzice from '../../sections/kampania/rodzice.html?raw';
 const html = page('/porady/', [section('porady'), section('quiz'), rodzice, section('obserwuj')]);
 ---
-<BaseLayout title="Bezpiecznie w sieci · porady · Mikołaj Borawski" description="Krótkie porady dla mieszkańców, jak nie dać się oszukać, i quiz." lang="pl" mountName="home" preloadImage={false} image="/og/k/porady.png">
+<BaseLayout title="Bezpiecznie w sieci · porady · Mikołaj Borawski" description="Krótkie porady dla mieszkańców, jak nie dać się oszukać, i quiz." lang="pl" mountName="home" preloadImage={false} image="/og/k/porady.jpg">
   <Fragment set:html={html} />
 </BaseLayout>
