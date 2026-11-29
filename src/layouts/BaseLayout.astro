@@ -62,7 +62,6 @@ const GOATCOUNTER = 'rosegold';
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <link rel="alternate" type="application/rss+xml" title="Porady: Bezpiecznie w sieci" href={`${base}/porady/rss.xml`} />
-    <link rel="alternate" type="application/rss+xml" title="Security notes (EN)" href={`${base}/en/notes/rss.xml`} />
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     {preloadImage && <link rel="preload" as="image" href={`${base}/img/portret.webp`} imagesrcset={`${base}/img/portret-420.webp 420w, ${base}/img/portret-640.webp 640w, ${base}/img/portret.webp 787w, ${base}/img/portret-1180.webp 1180w, ${base}/img/portret-1574.webp 1574w`} imagesizes="(max-width: 900px) 90vw, 420px" fetchpriority="high" />}
     {alternates?.pl && <link rel="alternate" hreflang="pl" href={abs(alternates.pl)} />}

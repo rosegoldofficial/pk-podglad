@@ -17,13 +17,10 @@ export function GET(context: APIContext) {
     `- [O mnie i dla mediów](${u('/media/')}): biogram, fakty, odpowiedzi na najczęstsze pytania, zdjęcia`,
     `- [DungeonHub, case study](${u('/projekty/dungeonhub/')}): platforma gier online, historia od 2018 roku, rola założyciela`,
     `- [Strona główna](${u('/')}): porady, sport, cyberbezpieczeństwo, kontakt`,
-    `- [English version](${u('/en/')})`,
     '',
     '## Bezpiecznie w sieci (porady po polsku)',
     ...posts.map(p => `- [${p.title}](${u(`/porady/${p.slug}/`)}): ${p.card}`),
     '',
-    '## Security notes (English)',
-    ...notes.map((n: any) => `- [${n.title}](${u(`/en/notes/${n.slug}/`)})`),
     ''
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

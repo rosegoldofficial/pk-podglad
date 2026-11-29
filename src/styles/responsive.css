@@ -68,3 +68,20 @@ html, body { overflow-x: clip; }
   #obserwuj { margin: 0 20px 64px !important; padding: 28px 22px !important; }
   #obserwuj h2 { font-size: 28px !important; }
 }
+
+.kp-sticky{display:none}
+@media (max-width: 900px){
+  .kp-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line-strong);box-shadow:0 12px 40px -12px #000}
+  .kp-sticky a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);border:1px solid var(--line-strong)}
+  .kp-sticky a.kp-sticky__main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  [data-mount] footer{padding-bottom:110px !important}
+  [data-mount] [style*="padding: 40px 64px 96px"]{padding:24px 20px 72px !important}
+  [data-mount] [style*="padding: 0 64px 96px"]{padding:0 20px 72px !important}
+  [data-mount] [style*="padding: 40px; "]{padding:24px !important}
+  [data-mount] h1[style*="font-size: 88px"]{font-size:clamp(40px,11vw,88px) !important}
+  [data-mount] h2[style*="font-size: 56px"]{font-size:clamp(34px,9vw,56px) !important}
+  [data-mount] h2[style*="font-size: 48px"]{font-size:clamp(30px,8vw,48px) !important}
+  [data-mount] h2[style*="font-size: 40px"]{font-size:clamp(28px,7.5vw,40px) !important}
+  [data-mount] #artykul h1{font-size:clamp(32px,8.5vw,56px) !important}
+  .hdr .btn[data-goatcounter-click="hdr-pomoc"]{display:none !important}
+}

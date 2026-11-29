@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import '../../../styles/home.css';
-import { page, section } from '../../../lib/page';
+import { page } from '../../../lib/page';
 import art from '../../../sections/kampania/art/nocny-powrot.html?raw';
 import pomoc from '../../../sections/kampania/pomoc.html?raw';
 const html = page('/aktualnosci/', [art, pomoc]);
 ---
-<BaseLayout title="Nocny powrót: przywróćmy weekendowe autobusy nocne · Mikołaj Borawski" description="Przywrócić weekendowe linie nocne, zawieszone w marcu 2020 r., zaczynając od pilotażu." lang="pl" mountName="home" preloadImage={false} type="article">
+<BaseLayout title="Nocny powrót: przywróćmy weekendowe autobusy nocne · Mikołaj Borawski" description="Przywrócić weekendowe linie nocne, zawieszone w marcu 2020 r., zaczynając od pilotażu." lang="pl" mountName="home" preloadImage={false} type="article" image="/og/k/nocny-powrot.png">
   <Fragment set:html={html} />
 </BaseLayout>

@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/home.css';
 import { page, section } from '../../lib/page';
-import akt from '../../sections/kampania/aktualnosci.html?raw';
-const html = page('/aktualnosci/', [akt, section('obserwuj')]);
+import aktualnosci from '../../sections/kampania/aktualnosci.html?raw';
+const html = page('/aktualnosci/', [aktualnosci, section('obserwuj')]);
 ---
-<BaseLayout title="Aktualności · Mikołaj Borawski" description="Pełne wersje wpisów z kampanii Mikołaja Borawskiego." lang="pl" mountName="home" preloadImage={false}>
+<BaseLayout title="Aktualności · Mikołaj Borawski" description="Pełne wersje wpisów z kampanii Mikołaja Borawskiego." lang="pl" mountName="home" preloadImage={false} image="/og/k/aktualnosci.png">
   <Fragment set:html={html} />
 </BaseLayout>

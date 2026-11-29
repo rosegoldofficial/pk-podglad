@@ -2,9 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/home.css';
 import { page, section } from '../../lib/page';
+import kim from '../../sections/kampania/kim.html?raw';
+import akcja from '../../sections/kampania/akcja.html?raw';
 import galeria from '../../sections/kampania/galeria.html?raw';
-const html = page('/o-mnie/', [section('poza-polityka'), galeria]);
+import media from '../../sections/kampania/media.html?raw';
+const html = page('/o-mnie/', [kim, section('poza-polityka'), akcja, galeria, media]);
 ---
-<BaseLayout title="Poza polityką · Mikołaj Borawski" description="Technologia, bieganie i projekty Mikołaja Borawskiego." lang="pl" mountName="home" preloadImage={false}>
+<BaseLayout title="Poza polityką · Mikołaj Borawski" description="Technologia, bieganie i projekty Mikołaja Borawskiego." lang="pl" mountName="home" preloadImage={false} image="/og/k/o-mnie.png">
   <Fragment set:html={html} />
 </BaseLayout>

@@ -2,12 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
 import { page, section } from '../lib/page';
-import kandydat from '../sections/kampania/kandydat.html?raw';
+import dlaczego from '../sections/kampania/dlaczego.html?raw';
 import programSkrot from '../sections/kampania/program-skrot.html?raw';
+import ankieta from '../sections/kampania/ankieta.html?raw';
+import kim from '../sections/kampania/kim.html?raw';
 import poparcia from '../sections/kampania/poparcia.html?raw';
+import wkurza from '../sections/kampania/wkurza.html?raw';
+import rodzice from '../sections/kampania/rodzice.html?raw';
 import pomoc from '../sections/kampania/pomoc.html?raw';
-const html = page('/', [section('tresc'), kandydat, section('o-mnie'), programSkrot, poparcia, pomoc, section('obserwuj')]);
+const html = page('/', [section('tresc'), dlaczego, section('o-mnie'), programSkrot, ankieta, kim, poparcia, wkurza, rodzice, pomoc, section('obserwuj')]);
 ---
-<BaseLayout title="Mikołaj Borawski · kandydat do Rady Miasta Częstochowy" description="Mikołaj Borawski, 21 lat, Kiedrzyn. Kandydat do Rady Miasta Częstochowy, okręg nr 1, miejsce 4. Głos młodych w radzie miasta." lang="pl" mountName="home" preloadImage={true}>
+<BaseLayout title="Mikołaj Borawski · Głos młodych w radzie miasta" description="Mikołaj Borawski, 21 lat, Kiedrzyn. Kandydat do Rady Miasta Częstochowy, okręg nr 1, miejsce 4. Wybory 24 stycznia 2027." lang="pl" mountName="home" preloadImage={true} image="/og/k/start.png">
   <Fragment set:html={html} />
 </BaseLayout>

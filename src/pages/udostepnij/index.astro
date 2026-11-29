@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/home.css';
+import { page, section } from '../../lib/page';
+import pomoc from '../../sections/kampania/pomoc.html?raw';
+import udostepnij from '../../sections/kampania/udostepnij.html?raw';
+const html = page('/udostepnij/', [udostepnij, pomoc]);
+---
+<BaseLayout title="Udostępnij · Mikołaj Borawski" description="Grafiki i opisy do udostępnienia: program Mikołaja Borawskiego." lang="pl" mountName="home" preloadImage={false} image="/og/k/udostepnij.png">
+  <Fragment set:html={html} />
+</BaseLayout>

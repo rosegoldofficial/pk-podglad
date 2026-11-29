@@ -2,10 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/home.css';
 import { page, section } from '../../lib/page';
-import program from '../../sections/kampania/program.html?raw';
 import pomoc from '../../sections/kampania/pomoc.html?raw';
+import program from '../../sections/kampania/program.html?raw';
 const html = page('/program/', [program, section('rada'), pomoc]);
 ---
-<BaseLayout title="Program · Mikołaj Borawski" description="Cztery postulaty dla Kiedrzyna i Częstochowy: Młodzieżowa Rada bez polityki, jawne finanse, przejrzyste komisje, bezpieczny Kiedrzyn." lang="pl" mountName="home" preloadImage={false}>
+<BaseLayout title="Program · Mikołaj Borawski" description="Cztery postulaty: Jawny ratusz, Nocny powrót, Głos młodych, Bezpieczny Kiedrzyn. Każdy w czterech częściach." lang="pl" mountName="home" preloadImage={false} image="/og/k/program.png">
   <Fragment set:html={html} />
 </BaseLayout>
