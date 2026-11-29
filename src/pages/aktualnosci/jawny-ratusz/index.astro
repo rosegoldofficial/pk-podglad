@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/home.css';
+import { page, section } from '../../../lib/page';
+import art from '../../../sections/kampania/art/jawny-ratusz.html?raw';
+import pomoc from '../../../sections/kampania/pomoc.html?raw';
+const html = page('/aktualnosci/', [art, pomoc]);
+---
+<BaseLayout title="Jawny ratusz: nagrania komisji i rejestr umów spółek miejskich · Mikołaj Borawski" description="Każda komisja rady nagrywana i publikowana, każda umowa spółek miejskich w publicznym rejestrze." lang="pl" mountName="home" preloadImage={false} type="article">
+  <Fragment set:html={html} />
+</BaseLayout>
