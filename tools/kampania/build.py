@@ -27,13 +27,20 @@ def btn(h, t, solid=True, goal=None, ext=False):
     x = ' target="_blank" rel="noopener"' if ext else ''
     st = 'background: var(--accent); color: var(--on-accent); border: 0' if solid else 'border: 1px solid var(--line-strong); color: var(--ink); background: transparent'
     return f'<a href="{h}" class="btn" style="{BTN}; {st}"{g}{x}>{t}</a>'
-def sec(id, inner, rv=True, top=False):
-    pad = '40px 64px 96px' if top else '0 64px 96px'
+def sec(id, inner, rv=True, top=False, tight=False):
+    pad = '40px 64px 96px' if top else ('0 64px 16px' if tight else '0 64px 96px')
     return f'<section id="{id}"{" class=\"rv\"" if rv else ""} style="padding: {pad}; display: flex; flex-direction: column; gap: 28px">\n{inner}\n</section>'
 def grid(items, min=260): return f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax({min}px, 1fr)); gap: 16px">{"".join(items)}\n  </div>'
 def photo(label, ratio='4/5'):
     return f'<figure class="kp-photo" style="margin: 0; aspect-ratio: {ratio}; border: 1px dashed var(--line-strong); border-radius: 20px; display: flex; align-items: flex-end; padding: 16px; background: var(--surface)"><figcaption style="{MONO}; font-size: 12px; color: var(--ink-muted)">[zdjęcie: {label}]</figcaption></figure>'
-def w(name, s): open(os.path.join(S, name), 'w', encoding='utf-8').write(s + '\n')
+def anim(s):
+    s = s.replace('<div style="display: grid; grid-template-columns: repeat(auto-fit', '<div class="kp-stag" style="display: grid; grid-template-columns: repeat(auto-fit')
+    s = s.replace('<div style="border: 1px solid var(--line); border-radius: 24px', '<div class="kp-card" style="border: 1px solid var(--line); border-radius: 24px')
+    s = s.replace('<figure style="border: 1px solid var(--line); border-radius: 24px', '<figure class="kp-card" style="border: 1px solid var(--line); border-radius: 24px')
+    s = s.replace('<details style="border', '<details class="kp-card" style="border')
+    s = s.replace('<article id=', '<article class="rv" id=')
+    return s
+def w(name, s): open(os.path.join(S, name), 'w', encoding='utf-8').write(anim(s) + '\n')
 def has_art(p): return bool(p['art'])
 
 def clean(t):
@@ -58,7 +65,7 @@ SOURCES = {
 }
 
 # ---------- START ----------
-w('dlaczego.html', sec('dlaczego', f'''  {eyebrow('~/dlaczego-ja')}
+w('dlaczego.html', sec('dlaczego', tight=True, inner= f'''  {eyebrow('~/dlaczego-ja')}
   {h2('Dlaczego ja?')}
   {grid([f"""
     <div style="{CARD}"><span style="{MONO}; color: var(--accent)">01 · referendum</span><h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Już raz pokazaliśmy, że się da</h3><p style="margin: 0; color: var(--ink-muted); font-size: 17px; line-height: 1.55">Współkoordynowałem zbiórkę podpisów pod referendum. Złożyliśmy 22 441 podpisów, a mieszkańcy 25 października zdecydowali o odwołaniu władz miasta.</p></div>""",
@@ -67,9 +74,9 @@ w('dlaczego.html', sec('dlaczego', f'''  {eyebrow('~/dlaczego-ja')}
   f"""
     <div style="{CARD}"><span style="{MONO}; color: var(--accent)">03 · jawność</span><h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Sprawdzam, zanim uwierzę</h3><p style="margin: 0; color: var(--ink-muted); font-size: 17px; line-height: 1.55">Zajmuję się cyberbezpieczeństwem i jawnymi danymi. Chcę, żeby wydatki miasta i prace komisji dało się sprawdzić w 5 minut.</p></div>"""])}'''))
 
-w('kim.html', sec('kim', f'''  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center">
-    {photo('ja na Kiedrzynie, naturalne, nie studyjne', '4/5')}
-    <div style="display: flex; flex-direction: column; gap: 16px">
+w('kim.html', sec('kim', f'''  <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+    <div style="flex: 0 1 300px">{photo('ja na Kiedrzynie, naturalne, nie studyjne', '4/5')}</div>
+    <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
       {eyebrow('~/kim-jestem')}
       {h2('Mikołaj, 21 lat, Kiedrzyn.', 48)}
       <p style="margin: 0; font-size: 18px; line-height: 1.65">Urodziłem się i wychowałem w Częstochowie. Przez 11 lat biegałem w CKS Budowlani, startowałem w Mistrzostwach Polski. Bieganie nauczyło mnie jednego: wynik to suma setek nudnych treningów, a nie jednego zrywu.</p>
@@ -126,9 +133,9 @@ w('pomoc.html', sec('pomoc-cta', f'''  <div style="{CARD}; padding: 40px; flex-d
     <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px">
       {eyebrow('~/pomoc')}
       {h2('Masz godzinę w tygodniu? Pomóż.', 40)}
-      {lead('Ulotki na Kiedrzynie, udostępnienie posta, rozmowa z sąsiadem. Każda forma się liczy. Wybierz, w czym pomożesz, a odezwę się osobiście.')}
+      {lead('Ulotki na Kiedrzynie, udostępnienie posta, rozmowa z sąsiadem. Każda forma się liczy. A jeśli nie masz czasu, obserwuj mnie, żeby nic Cię nie ominęło.')}
     </div>
-    <div style="display: flex; gap: 12px; flex-wrap: wrap">{btn('/kontakt/#pomoc', 'Chcę pomóc', goal='cta-pomoc')}{btn('/udostepnij/', 'Udostępnij', False, goal='cta-udostepnij')}</div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap">{btn('/kontakt/#pomoc', 'Chcę pomóc', goal='cta-pomoc')}{btn(FB, 'Obserwuj na Facebooku', False, goal='cta-obserwuj', ext=True)}</div>
   </div>'''))
 
 w('kandydat.html', sec('kandydat', f'''  <div style="border: 1px solid var(--accent-line); border-radius: 28px; padding: 40px; background: var(--accent-deep); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
