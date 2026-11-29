@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/home.css';
+import { page, section } from '../../lib/page';
+import wybory from '../../sections/kampania/wybory.html?raw';
+import pomoc from '../../sections/kampania/pomoc.html?raw';
+const html = page('/wybory/', [wybory, pomoc]);
+---
+<BaseLayout title="Wybory 24 stycznia 2027 · Mikołaj Borawski" description="Jak zagłosować na Mikołaja Borawskiego: okręg nr 1, miejsce 4, 24 stycznia 2027." lang="pl" mountName="home" preloadImage={false}>
+  <Fragment set:html={html} />
+</BaseLayout>

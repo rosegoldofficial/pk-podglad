@@ -1,18 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import markup from '../sections/home.html?raw';
 import '../styles/home.css';
-import { withBase } from '../lib/base';
-import { SHOW_CANDIDACY } from '../lib/flags';
-import { poradyBody, modals } from '../lib/blocks';
-import { graph, person, website, dungeonhub } from '../lib/seo';
-const site = Astro.site ?? new URL('https://mikolajborawski.pl');
-const ld = graph(website(site), person(site), dungeonhub(site));
-const gated = SHOW_CANDIDACY
-  ? markup.replace(/<!--NC-->[\s\S]*?<!--\/NC-->/g, '').replace(/<!--\/?C-->/g, '')
-  : markup.replace(/<!--C-->[\s\S]*?<!--\/C-->/g, '').replace(/<!--\/?NC-->/g, '');
-const html = withBase(gated.replace('<!--PORADY-->', poradyBody()).replace('<!--MODALS-->', modals(SHOW_CANDIDACY)));
+import { page, section } from '../lib/page';
+import kandydat from '../sections/kampania/kandydat.html?raw';
+import programSkrot from '../sections/kampania/program-skrot.html?raw';
+import poparcia from '../sections/kampania/poparcia.html?raw';
+import pomoc from '../sections/kampania/pomoc.html?raw';
+const html = page('/', [section('tresc'), kandydat, section('o-mnie'), programSkrot, poparcia, pomoc, section('obserwuj')]);
 ---
-<BaseLayout title="Mikołaj Borawski · Częstochowa" description="Mikołaj Borawski, 21 lat, Częstochowa. Patrzę miastu na ręce: jawne finanse, Kiedrzyn, bezpieczeństwo w sieci. Napisz albo zadzwoń." lang="pl" mountName="home" preloadImage={true} alternates={{ pl: "/", en: "/en/" }} type="profile" jsonLd={ld}>
+<BaseLayout title="Mikołaj Borawski · kandydat do Rady Miasta Częstochowy" description="Mikołaj Borawski, 21 lat, Kiedrzyn. Kandydat do Rady Miasta Częstochowy, okręg nr 1, miejsce 4. Głos młodych w radzie miasta." lang="pl" mountName="home" preloadImage={true}>
   <Fragment set:html={html} />
 </BaseLayout>

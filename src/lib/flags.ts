@@ -1,2 +1,2 @@
-// Flip to true once the city council candidacy is announced publicly.
-export const SHOW_CANDIDACY = false;
+// Kandydowanie: ustaw PUBLIC_CANDIDACY=1 w workflow (albo lokalnie: npm run podglad-kampanii).
+export const SHOW_CANDIDACY = import.meta.env.PUBLIC_CANDIDACY === '1';

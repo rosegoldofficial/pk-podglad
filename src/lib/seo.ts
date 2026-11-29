@@ -22,9 +22,9 @@ export const person = (site: URL) => ({
   email: 'mailto:kontakt@mikolajborawski.pl',
   telephone: '+48510684160',
   jobTitle: 'Specjalista ds. marketingu i obsługi klienta',
-  description: 'Mikołaj Borawski z Częstochowy (Kiedrzyn). Współkoordynował zbiórkę podpisów pod referendum w sprawie odwołania władz Częstochowy w 2026 roku, prowadzi poradnik „Bezpiecznie w sieci” dla mieszkańców i założył sieć serwerów Minecraft DungeonHub.',
+  description: 'Mikołaj Borawski z Częstochowy (Kiedrzyn). Współkoordynował zbiórkę podpisów pod referendum w sprawie odwołania władz Częstochowy w 2026 roku, prowadzi poradnik „Bezpiecznie w sieci” dla mieszkańców i założył platformę gier online DungeonHub.',
   homeLocation: { '@type': 'Place', name: 'Częstochowa, Kiedrzyn', address: { '@type': 'PostalAddress', addressLocality: 'Częstochowa', addressCountry: 'PL' } },
-  knowsAbout: ['cyberbezpieczeństwo', 'Blue Team', 'Cyber Threat Intelligence', 'oszustwa internetowe', 'jawność finansów samorządu', 'Częstochowa', 'Minecraft', 'marketing'],
+  knowsAbout: ['cyberbezpieczeństwo', 'Blue Team', 'Cyber Threat Intelligence', 'oszustwa internetowe', 'jawność finansów samorządu', 'Częstochowa', 'gry online', 'marketing'],
   knowsLanguage: ['pl', 'en'],
   founder: { '@id': abs(site, '/projekty/dungeonhub/#org') },
   sameAs: SAME_AS
@@ -44,7 +44,7 @@ export const dungeonhub = (site: URL) => ({
   '@id': abs(site, '/projekty/dungeonhub/#org'),
   name: 'DungeonHub',
   url: 'https://dungeonhub.pl',
-  description: 'Sieć serwerów Minecraft z lobby, trybami gry i serwerami podzielonymi na sektory, portalem ze sklepem i rankingami, wiki dla graczy i moderacją społeczności wspieraną przez AI.',
+  description: 'Platforma gier online z lobby, trybami gry i serwerami podzielonymi na sektory, portalem ze sklepem i rankingami, wiki dla graczy i moderacją społeczności wspieraną przez AI.',
   founder: { '@id': abs(site, '/#person') }
 });
 

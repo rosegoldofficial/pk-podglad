@@ -48,7 +48,7 @@ const GOATCOUNTER = 'rosegold';
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <meta name="theme-color" content="#0A0B0D" />
     <meta name="author" content="Mikołaj Borawski" />
-    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+    <meta name="robots" content={import.meta.env.PUBLIC_PREVIEW === '1' ? "noindex, nofollow" : noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
     <meta property="og:site_name" content="Mikołaj Borawski" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />

@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/home.css';
+import { page, section } from '../../lib/page';
+
+const html = page('/kontakt/', [section('zapytaj')]);
+---
+<BaseLayout title="Kontakt · Mikołaj Borawski" description="Napisz do Mikołaja Borawskiego: sprawa z osiedla, pytanie o miasto albo chęć pomocy w kampanii." lang="pl" mountName="home" preloadImage={false}>
+  <Fragment set:html={html} />
+</BaseLayout>

@@ -1,9 +1,9 @@
 ---
 n: 4
-slug: hardening-a-minecraft-network
+slug: hardening-game-server-network
 tag: hardening
-title: "Hardening a Minecraft server network: the mistakes I see most"
-lead: "I run a Minecraft network with a lobby, two game modes and servers split into sectors, and I know many owners on the Polish scene. Most compromises I hear about are not clever exploits. They are a handful of configuration mistakes that repeat from network to network."
+title: "Hardening an online game server network: the mistakes I see most"
+lead: "I run an online gaming network with a lobby, two game modes and servers split into sectors, and I know many owners on the Polish scene. Most compromises I hear about are not clever exploits. They are a handful of configuration mistakes that repeat from network to network."
 date: 2026-11-05
 ---
 

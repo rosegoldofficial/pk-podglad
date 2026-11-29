@@ -63,3 +63,8 @@ html, body { overflow-x: clip; }
   #poza-polityka a.card { min-height: 0 !important; gap: 20px !important; }
   [data-mount] .mb-chips { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 32px; }
 }
+
+@media (max-width: 900px) {
+  #obserwuj { margin: 0 20px 64px !important; padding: 28px 22px !important; }
+  #obserwuj h2 { font-size: 28px !important; }
+}

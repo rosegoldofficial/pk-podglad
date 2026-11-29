@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/home.css';
+import { page, section } from '../../lib/page';
+import galeria from '../../sections/kampania/galeria.html?raw';
+const html = page('/o-mnie/', [section('poza-polityka'), galeria]);
+---
+<BaseLayout title="Poza polityką · Mikołaj Borawski" description="Technologia, bieganie i projekty Mikołaja Borawskiego." lang="pl" mountName="home" preloadImage={false}>
+  <Fragment set:html={html} />
+</BaseLayout>
