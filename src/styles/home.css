@@ -98,3 +98,5 @@ html.rv-on .rv.in > :nth-child(n+5){transition-delay:.3s}
 .mb-pfoot .mb-morebtn { margin-top: 0; }
 .mb-pfoot .mb-rand { margin-left: auto; }
 @media print{html.rv-on .rv > *{opacity:1 !important;transform:none !important}}
+
+.go{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.card:hover .go{transform:translateX(6px)}

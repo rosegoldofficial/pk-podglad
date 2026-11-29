@@ -2,6 +2,7 @@
 import markup from '../sections/home.html?raw';
 import { withBase } from './base';
 import { poradyBody, modals } from './blocks';
+import { searchIndex } from './posts';
 
 const NAV: [string, string][] = [
   ['/', 'Start'], ['/program/', 'Program'], ['/aktualnosci/', 'Aktualności'], ['/wybory/', 'Wybory'],
@@ -48,6 +49,7 @@ const fixLinks = (s: string) => s
   .replace(/href="#porady"/g, 'href="/porady/"').replace(/href="#poza-polityka"/g, 'href="/o-mnie/"');
 
 export function page(active: string, parts: string[]) {
-  const body = parts.join('\n\n').replace('<!--PORADY-->', poradyBody());
+  let body = parts.join('\n\n');
+  body = body.includes('<!--PORADY-->') ? body.replace('<!--PORADY-->', poradyBody()) : body + `\n<script type="application/json" id="porady-data">${searchIndex()}</script>`;
   return withBase(fixLinks(header(active) + '\n\n' + body + '\n\n' + footer()));
 }
